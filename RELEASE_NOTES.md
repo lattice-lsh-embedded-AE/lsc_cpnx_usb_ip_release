@@ -42,8 +42,16 @@ documents.
 
 ### Known Issues
 
-- TBD
+- Gen1x1: USB Tools test C1 (firmware and controller version) reports WARN;
+  not functional.
 
 ### Test Status
 
-- TBD (test report pending)
+Evaluation design 0002, x2 bitstream (see `test-report/`):
+
+- UVC + CDC-ACM + DFU (USB Tools 0.5.5): PASS at Gen2x2, Gen2x1 and Gen1x1
+  (Gen1x1 with the WARN above). Resolution switching skipped: one resolution
+  per link speed.
+- USB-IF Chapter 9 (USB3CV): PASS at Gen2x1, Gen1x1 and USB 2.0 HS. Gen2x2
+  not tested (no test unit with USB 2.0 and Gen2x2 ports on the same host
+  controller).

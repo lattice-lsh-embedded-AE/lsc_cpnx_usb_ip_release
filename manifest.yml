@@ -42,6 +42,13 @@ releases:
       asset: lsc_usb32_eval-0002.zip   # GitHub archive of tag v0002
       status: ready
 
+    demo:                   # prebuilt images of eval design 0002, for Quick Demo
+      source: { repo: lattice-lsh-embedded-AE/lsc_usb32_eval, tag: v0002, commit: 69a5a7ab }
+      assets:
+        - { file: lsc_usb32_eval_x1_usb3_eval_uvc_dfu_cdc_0002.bit, md5: 1bc816c013fe45ec5e154746dd5a8563, status: ready }
+        - { file: lsc_usb32_eval_x2_usb3_eval_uvc_dfu_cdc_0002.bit, md5: 8b460bd82445d47381b33fe207a37d2f, status: ready }
+        - { file: usb3_eval_uvc_dfu_cdc_0002.mem, md5: 0025c9d8c4e5faf78baca15f9dcf79b3, status: ready }   # firmware image, same for x1 / x2
+
     tools:
       version: 0.5.5
       platform: win64
@@ -51,10 +58,10 @@ releases:
 
     docs:
       - { title: USB 3.2 Device Controller User Guide, version: v0.1,
-          asset: Lattice_USB3.2_Device_Controller_UG_v0.1.pdf, status: ready }
+          asset: Lattice_USB3.2_Device_Controller_UG_v0.1.pdf, status: pending }   # not yet in release/0.3.2/doc
       - { title: USB 3.2 Tools User Guide,
           asset: Lattice_USB32_Tools_User_Guide.pdf, status: ready }
       - { title: Quick Demo Usage,
           asset: LFCPNX-100_USB_Quick_Demo.pdf, status: ready }
-      - { title: Test Report, version: v0.3.2,
-          asset: TBD, status: pending }
+      - { title: Test Report, version: eval 0002 (x2 bitstream),
+          asset: doc/test-report/, status: ready }   # README.md + 3 class-function + 3 Ch9 HTML reports

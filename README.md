@@ -14,8 +14,10 @@ Each release (tag `vX.Y.Z`, same number as the IPK) carries these assets:
 |------|-------|-------------|
 | IPK | `usb3_dev_controller_<ver>.ipk` | Encrypted controller RTL, `lsc_usb` firmware driver (C) and example constraints (`.pdc`). Install in Radiant / Propel. |
 | Evaluation projects | `lsc_usb32_eval-<design_ver>.zip` | Ready-to-build designs: `x1` (Gen1, Gen2x1, USB 2.0) and `x2` (Gen1, Gen2x1, Gen2x2, USB 2.0), UVC + CDC + DFU. |
+| Demo images | `lsc_usb32_eval_x1_*_<design_ver>.bit`, `lsc_usb32_eval_x2_*_<design_ver>.bit`, `usb3_eval_*_<design_ver>.mem` | Prebuilt x1 / x2 bitstreams and firmware memory image of the evaluation design, used by Quick Demo. |
 | USB Tools | `lsc_usb32_tools_<ver>_<hash>_win64.zip` | Windows tools: UVC streaming, CDC console, DFU firmware update, test suite. |
-| Documents | `*.pdf` | IP User Guide, Tools User Guide, Quick Demo Usage, Test Report. |
+| Documents | `*.pdf` | IP User Guide, Tools User Guide, Quick Demo Usage. |
+| Test Report | `test-report/` | Class-function reports (USB Tools) and USB-IF Chapter 9 reports of the evaluation design, with a summary README. |
 
 ## Version Compatibility
 
