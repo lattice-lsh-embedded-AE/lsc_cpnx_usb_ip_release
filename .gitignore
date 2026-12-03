@@ -1,0 +1,6 @@
+# Release assets live on the GitHub Release page, not in git history
+*.ipk
+*.zip
+*.pdf
+*.docx
+*.exe

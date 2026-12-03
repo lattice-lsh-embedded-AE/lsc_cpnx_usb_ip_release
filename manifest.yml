@@ -1,0 +1,60 @@
+# Release manifest: one entry per release, newest first.
+# Every asset is attached to the GitHub Release page of the matching tag;
+# this repository only tracks what each asset is and where it was built from.
+#
+# Field rules
+#   source.repo   - source repository (company GitHub, origin)
+#   source.tag    - tag in that repository the asset was built from
+#   source.commit - 8-digit commit hash of that tag
+#   asset         - file name attached to the release page
+#   status        - ready | pending (asset not built / not attached yet)
+
+releases:
+  - release: v0.3.2
+    date: 2026-12-02
+    state: draft            # draft until every asset is attached and checked
+    device: LFCPNX-100-9LFG672C
+    radiant: "2026.1"
+
+    ipk:
+      name: usb3_dev_controller
+      version: 0.3.2
+      controller:
+        ctrl_ver: "0x0301"
+        commit: 566b45fb    # last commit of rtl/usb3_dev_controller
+      driver:
+        drv_ver: "0x0101"   # lsc_usb driver v1.1
+        commit: 6aef3477    # last commit of firmware/usb3_test/src/usb3
+      reg_abi_ver: "0x0100"
+      source: { repo: lattice-lsh-embedded-AE/lsc_usb3, tag: ipk-v0.3.2, commit: 46d2738e }
+      asset: usb3_dev_controller_0.3.2.ipk
+      status: ready
+
+    eval:
+      design_ver: "0002"
+      usb_pid: "0xF800"
+      bcd_device: "0x6493"
+      builds:
+        - { name: x1, rdf: build/lsc_usb32_eval_x1.rdf, impl: impl_x1, links: "Gen1, Gen2x1, USB 2.0" }
+        - { name: x2, rdf: build/lsc_usb32_eval_x2.rdf, impl: impl_x2, links: "Gen1, Gen2x1, Gen2x2, USB 2.0" }
+      ip_used: { ipk: 0.3.2, controller_commit: 566b45fb }   # must match ipk above
+      source: { repo: lattice-lsh-embedded-AE/lsc_usb32_eval, tag: v0002, commit: 69a5a7ab }
+      asset: lsc_usb32_eval-0002.zip   # GitHub archive of tag v0002
+      status: ready
+
+    tools:
+      version: 0.5.5
+      platform: win64
+      source: { repo: lattice-lsh-embedded-AE/lsc_usb32_tools, tag: v0.5.5, commit: 23c91d74 }
+      asset: lsc_usb32_tools_v0.5.5_23c91d74_win64.zip
+      status: ready
+
+    docs:
+      - { title: USB 3.2 Device Controller User Guide, version: v0.1,
+          asset: Lattice_USB3.2_Device_Controller_UG_v0.1.pdf, status: ready }
+      - { title: USB 3.2 Tools User Guide,
+          asset: Lattice_USB32_Tools_User_Guide.pdf, status: ready }
+      - { title: Quick Demo Usage,
+          asset: LFCPNX-100_USB_Quick_Demo.pdf, status: ready }
+      - { title: Test Report, version: v0.3.2,
+          asset: TBD, status: pending }
